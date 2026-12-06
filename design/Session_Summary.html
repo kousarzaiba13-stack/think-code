@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThinkCode — Session Summary</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5a33adc1bde423c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-500': '#8B5CF6',
+        'primary-100': '#EDE9FE',
+        'on-primary-100': '#4C1D95',
+        'pink-500': '#EC4899',
+        'pink-600': '#DB2777',
+        'pink-400': '#F472B6',
+        'pink-100': '#FCE7F3',
+        'on-pink-100': '#831843',
+        'editor-bg': '#1E1B3A',
+        'editor-text': '#F3F0FF',
+        'editor-muted': '#9E98C4',
+        'success': '#10B981',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#F43F5E',
+        'error-container': '#FFE4E6',
+        'on-error-container': '#9F1239',
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE9FE',
+        'light-on-primary-container': '#4C1D95',
+        'light-background': '#FAF7FF',
+        'light-on-background': '#1E1B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1E1B3A',
+        'light-surface-variant': '#F5F3FF',
+        'light-on-surface-variant': '#6B6788',
+        'light-outline': '#E9E3F8',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#100E1A',
+        'dark-primary-container': '#2E2A4A',
+        'dark-on-primary-container': '#EDE9FE',
+        'dark-background': '#13111F',
+        'dark-on-background': '#F3F0FF',
+        'dark-surface': '#1C1830',
+        'dark-on-surface': '#F3F0FF',
+        'dark-surface-variant': '#252040',
+        'dark-on-surface-variant': '#A8A2C8',
+        'dark-outline': '#2E2A4A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'code-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-gradient-to-br from-light-surface-variant via-light-background to-pink-100/30">
+    <!-- Glassmorphic Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface/75 backdrop-blur-md border-b border-light-outline">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-2xl">
+          <a href="../home/Home.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-gradient-to-br from-light-primary to-pink-500 text-light-on-primary inline-flex items-center justify-center shadow-[0_4px_14px_rgba(124,58,237,0.25)]">
+              <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">ThinkCode</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xs">
+            <a href="../home/Home.html" class="px-lg py-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change">Home</a>
+            <a href="../sessions-history/SessionsHistory.html" class="px-lg py-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change">Sessions</a>
+            <a href="../learning-profile/LearningProfile.html" class="px-lg py-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change">Profile</a>
+          </nav>
+        </div>
+
+        <a href="../learning-profile/LearningProfile.html" aria-label="Maya Kim learning profile" class="w-9 h-9 rounded-full bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label text-label-sm inline-flex items-center justify-center">
+          MK
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-lg md:px-2xl py-2xl md:py-3xl flex flex-col gap-2xl">
+      <!-- Success Celebration Header -->
+      <section class="text-center flex flex-col items-center gap-md">
+        <div class="w-16 h-16 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center shadow-[0_8px_24px_rgba(16,185,129,0.22)]">
+          <i data-lucide="sparkles" class="w-8 h-8" aria-hidden="true"></i>
+        </div>
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Session Complete · 3 / 3 tests passed</span>
+        </span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+          Nice work, you found it!
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl" data-design-text-token="body-lg">
+          You tracked down the off-by-one <code class="font-code text-code-md bg-light-surface px-xs rounded-sm border border-light-outline">IndexError</code> in <code class="font-code text-code-md">find_max.py</code> without revealing the answer.
+        </p>
+      </section>
+
+      <!-- Stat Cards -->
+      <section aria-label="Session statistics" class="grid grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+        <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-xs h-full">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Attempts</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums">3</span>
+          <span class="font-label text-label-sm text-on-success-container">Steady pace</span>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-xs h-full">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Hints used</span>
+          <span class="font-headline text-headline-md text-light-primary tabular-nums">1 / 4</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Stopped at Concept</span>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-xs h-full">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Time taken</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums">4m 18s</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Focused session</span>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-xs h-full">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Concept learned</span>
+          <span class="font-headline text-headline-sm text-light-on-surface">List Indexing</span>
+          <span class="font-label text-label-sm text-on-pink-100">Python Basics</span>
+        </article>
+      </section>
+
+      <!-- What you practiced + Still tricky -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
+        <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-md h-full">
+          <div class="flex items-center gap-sm">
+            <span class="w-9 h-9 rounded-md bg-light-primary-container text-light-primary inline-flex items-center justify-center">
+              <i data-lucide="award" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">What you practiced</h2>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Concepts you actively reasoned through during this session:</p>
+          <div class="flex flex-wrap gap-sm">
+            <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">List Indexing</span>
+            <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">range() Bounds</span>
+            <span class="px-md py-xs rounded-full bg-pink-100 text-on-pink-100 font-label text-label-sm">Zero-based Counting</span>
+          </div>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-md h-full">
+          <div class="flex items-center gap-sm">
+            <span class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container inline-flex items-center justify-center">
+              <i data-lucide="compass" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Still tricky</h2>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Based on your second reply, double-check upper bounds on <code class="font-code text-code-sm">range(len(items))</code> — remember <code class="font-code text-code-sm">range(4)</code> stops at <code class="font-code text-code-sm">3</code> automatically.
+          </p>
+        </article>
+      </div>
+
+      <!-- Next Exercise Card with Gradient Border -->
+      <div class="p-0.5 rounded-lg bg-gradient-to-br from-light-primary to-pink-500 shadow-[0_8px_32px_rgba(124,58,237,0.14)]">
+        <article class="bg-light-surface rounded-lg p-xl md:p-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wide">Recommended Next Exercise</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Off-by-One Loop Bounds</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Spot and fix a subtle loop boundary bug in a pair-sum function · ~6 min</p>
+          </div>
+          <a href="../debugging-session/DebuggingSession.html" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label shrink-0 hover:-translate-y-0.5 transition-all duration-state-change">
+            <span data-design-text-token="label-lg">Try it</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </article>
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-md">
+        <a href="../home/Home.html" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label hover:-translate-y-0.5 transition-all duration-state-change">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span>New Session</span>
+        </a>
+        <a href="../learning-profile/LearningProfile.html" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-surface border border-light-primary text-light-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+          <i data-lucide="bar-chart-3" class="w-4 h-4" aria-hidden="true"></i>
+          <span>View Profile</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

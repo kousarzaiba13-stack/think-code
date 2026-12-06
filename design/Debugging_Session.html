@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThinkCode — Debugging Session</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5a33adc1bde423c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-500': '#8B5CF6',
+        'primary-100': '#EDE9FE',
+        'on-primary-100': '#4C1D95',
+        'pink-500': '#EC4899',
+        'pink-600': '#DB2777',
+        'pink-400': '#F472B6',
+        'pink-100': '#FCE7F3',
+        'on-pink-100': '#831843',
+        'editor-bg': '#1E1B3A',
+        'editor-text': '#F3F0FF',
+        'editor-muted': '#9E98C4',
+        'success': '#10B981',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#F43F5E',
+        'error-container': '#FFE4E6',
+        'on-error-container': '#9F1239',
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE9FE',
+        'light-on-primary-container': '#4C1D95',
+        'light-background': '#FAF7FF',
+        'light-on-background': '#1E1B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1E1B3A',
+        'light-surface-variant': '#F5F3FF',
+        'light-on-surface-variant': '#6B6788',
+        'light-outline': '#E9E3F8',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#100E1A',
+        'dark-primary-container': '#2E2A4A',
+        'dark-on-primary-container': '#EDE9FE',
+        'dark-background': '#13111F',
+        'dark-on-background': '#F3F0FF',
+        'dark-surface': '#1C1830',
+        'dark-on-surface': '#F3F0FF',
+        'dark-surface-variant': '#252040',
+        'dark-on-surface-variant': '#A8A2C8',
+        'dark-outline': '#2E2A4A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'code-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Glassmorphic Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface/75 backdrop-blur-md border-b border-light-outline">
+      <div class="max-w-[1440px] mx-auto px-lg md:px-xl h-16 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-lg">
+          <a href="../home/Home.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span class="w-8 h-8 rounded-md bg-gradient-to-br from-light-primary to-pink-500 text-light-on-primary inline-flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">ThinkCode</span>
+          </a>
+          <span class="hidden sm:inline-block h-5 w-px bg-light-outline" aria-hidden="true"></span>
+          <div class="hidden sm:flex items-center gap-sm">
+            <span class="font-title text-title-md text-light-on-surface">Find Maximum Value</span>
+            <span class="px-sm py-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm">Python · Beginner</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <!-- UI State Preview Switcher (Active / Loading / Error / Success) -->
+          <div class="hidden xl:flex items-center gap-xs bg-light-surface-variant p-xs rounded-full border border-light-outline" role="group" aria-label="Session state preview">
+            <button type="button" data-state="active" class="state-pill px-md py-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm shadow-sm">Active</button>
+            <button type="button" data-state="loading" class="state-pill px-md py-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Loading</button>
+            <button type="button" data-state="error" class="state-pill px-md py-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Error</button>
+            <button type="button" data-state="success" class="state-pill px-md py-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Success</button>
+          </div>
+
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm border border-light-outline" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon">
+            <i data-lucide="shield-check" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm">Strict Tutor Mode</span>
+          </span>
+
+          <button type="button" id="toggleRightPanelBtn" aria-label="Toggle steps panel" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-variant text-light-on-surface-variant hover:bg-light-primary-container hover:text-light-primary transition-colors duration-state-change">
+            <i data-lucide="panel-right-close" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <a href="../sessions-history/SessionsHistory.html" class="px-md py-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-variant font-label text-label-sm hidden sm:inline-flex items-center gap-xs">
+            <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Sessions</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Error State Banner (hidden unless Error state selected) -->
+    <div id="errorBanner" role="alert" class="hidden bg-error-container border-b border-error/30 px-xl py-md">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-on-error-container font-body text-body-md">
+          <i data-lucide="wifi-off" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>We couldn&#39;t reach the tutor right now. Your code is safe — try again in a moment.</span>
+        </div>
+        <button type="button" id="retryBtn" class="px-md py-xs rounded-md bg-light-surface text-on-error-container border border-error/40 font-label text-label-sm hover:bg-light-background">Retry</button>
+      </div>
+    </div>
+
+    <!-- Success State Banner (hidden unless Success state selected) -->
+    <div id="successBanner" class="hidden bg-success-container border-b border-success/30 px-xl py-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-on-success-container font-body text-body-md">
+          <i data-lucide="sparkles" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>All 3 tests passed! Nice work spotting the loop boundary bug.</span>
+        </div>
+        <a href="../session-summary/SessionSummary.html" class="inline-flex items-center gap-xs px-lg py-xs rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label text-label-sm">
+          <span>View Session Summary</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Tabs (Code | Tutor | Steps) -->
+    <div class="lg:hidden bg-light-surface border-b border-light-outline px-lg py-sm">
+      <div role="tablist" aria-label="Workspace panels" class="grid grid-cols-3 gap-xs bg-light-surface-variant p-xs rounded-md">
+        <button type="button" role="tab" aria-selected="true" data-tab="code" class="mobile-tab px-md py-sm rounded-sm bg-light-surface text-light-primary font-label text-label-sm shadow-sm">Code</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="tutor" class="mobile-tab px-md py-sm rounded-sm text-light-on-surface-variant font-label text-label-sm">Tutor</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="steps" class="mobile-tab px-md py-sm rounded-sm text-light-on-surface-variant font-label text-label-sm">Steps</button>
+      </div>
+    </div>
+
+    <!-- Three-Column Desktop Workspace (40% / 35% / 25%) -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto p-lg md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- LEFT COLUMN (40% -> 5/12 cols): Code Editor + Test Results -->
+      <section id="panelCode" class="lg:col-span-5 flex flex-col gap-lg">
+        <!-- Code Editor Card -->
+        <div class="bg-editor-bg rounded-lg border border-dark-outline shadow-[0_4px_24px_rgba(124,58,237,0.12)] overflow-hidden">
+          <div class="px-lg py-md border-b border-dark-outline flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <i data-lucide="file-code-2" class="w-4 h-4 text-pink-400" aria-hidden="true"></i>
+              <span class="font-code text-code-md text-editor-text" data-design-text-token="code-md">find_max.py</span>
+            </div>
+            <button type="button" id="runCodeBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-lg py-sm rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label text-label-sm hover:-translate-y-0.5 transition-all duration-state-change">
+              <i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-sm">Run</span>
+            </button>
+          </div>
+          <div class="flex">
+            <div aria-hidden="true" class="py-lg pl-lg pr-md select-none text-right font-code text-code-md text-editor-muted border-r border-dark-outline/60 leading-[24px]">
+              1<br>2<br>3<br>4<br>5<br>6<br>7<br>8
+            </div>
+            <textarea id="sessionCode" rows="8" spellcheck="false" class="w-full bg-editor-bg text-editor-text font-code text-code-md p-lg border-0 focus:ring-0 focus:outline-none resize-none leading-[24px]">def find_max(nums):
+    if not nums:
+        return None
+    best = nums[0]
+    for i in range(len(nums) + 1):
+        if nums[i] &gt; best:
+            best = nums[i]
+    return best</textarea>
+          </div>
+        </div>
+
+        <!-- Test Results Panel -->
+        <section aria-labelledby="test-results-title" class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 id="test-results-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Test Results</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1 / 3 passing</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md p-md rounded-md bg-light-surface-variant border border-light-outline">
+              <div class="flex flex-col">
+                <span class="font-code text-code-sm text-light-on-surface">test_empty_list</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">find_max([]) == None</span>
+              </div>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Passed</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-md p-md rounded-md bg-light-surface-variant border border-light-outline">
+              <div class="flex flex-col">
+                <span class="font-code text-code-sm text-light-on-surface">test_basic_list</span>
+                <span class="font-code text-code-sm text-on-error-container">IndexError: list index out of range</span>
+              </div>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                <i data-lucide="x-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Failed</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-md p-md rounded-md bg-light-surface-variant border border-light-outline">
+              <div class="flex flex-col">
+                <span class="font-code text-code-sm text-light-on-surface">test_negative_numbers</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Queued after fix</span>
+              </div>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Running</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- CENTER COLUMN (35% -> 4/12 cols): Hint Ladder + Socratic Tutor Chat -->
+      <section id="panelTutor" class="hidden lg:flex lg:col-span-4 flex-col bg-light-surface border border-light-outline rounded-lg shadow-[0_4px_24px_rgba(124,58,237,0.08)] overflow-hidden min-h-[620px]">
+        <!-- 4-step Hint Ladder Stepper -->
+        <div class="p-lg border-b border-light-outline bg-light-surface-variant/60">
+          <div class="flex items-center justify-between mb-sm">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Hint Ladder</span>
+            <span id="hintStepLabel" class="font-label text-label-sm text-light-primary tabular-nums">Step 2 of 4 · Concept</span>
+          </div>
+          <div class="grid grid-cols-4 gap-xs">
+            <div class="flex flex-col gap-xs">
+              <div class="h-1.5 rounded-full bg-light-primary"></div>
+              <span class="font-label text-label-sm text-light-primary">1. Observation</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="h-1.5 rounded-full bg-gradient-to-r from-light-primary to-pink-500"></div>
+              <span class="font-label text-label-sm text-light-on-surface font-semibold">2. Concept</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="h-1.5 rounded-full bg-light-outline"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">3. Direction</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="h-1.5 rounded-full bg-light-outline"></div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">4. Micro-ex</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chatMessages" class="flex-1 p-lg flex flex-col gap-lg overflow-y-auto">
+          <!-- Tutor Bubble -->
+          <div class="flex items-start gap-sm max-w-[90%]">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-primary inline-flex items-center justify-center shrink-0 mt-xs">
+              <i data-lucide="graduation-cap" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <div class="bg-pink-100 text-on-pink-100 rounded-lg rounded-tl-sm px-lg py-md font-body text-body-md">
+              Look at line 5: when <code class="font-code text-code-sm bg-light-surface/70 px-xs rounded-sm">nums</code> has 4 items, what is the last valid index?
+            </div>
+          </div>
+
+          <!-- Student Bubble -->
+          <div class="flex items-start justify-end gap-sm self-end max-w-[85%]">
+            <div class="bg-light-primary-container text-light-on-primary-container rounded-lg rounded-tr-sm px-lg py-md font-body text-body-md">
+              Is it 4?
+            </div>
+          </div>
+
+          <!-- Tutor Bubble -->
+          <div class="flex items-start gap-sm max-w-[90%]">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-primary inline-flex items-center justify-center shrink-0 mt-xs">
+              <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <div class="bg-pink-100 text-on-pink-100 rounded-lg rounded-tl-sm px-lg py-md font-body text-body-md">
+              Almost there! Remember Python starts counting at 0. If there are 4 items, what are the four indices?
+            </div>
+          </div>
+
+          <!-- Loading / Typing Dots Bubble (hidden unless Loading state) -->
+          <div id="typingBubble" class="hidden items-start gap-sm max-w-[80%]">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-primary inline-flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <div class="bg-pink-100 text-on-pink-100 rounded-lg rounded-tl-sm px-lg py-md flex items-center gap-xs" aria-label="Tutor is thinking">
+              <span class="w-2 h-2 rounded-full bg-pink-500 animate-bounce"></span>
+              <span class="w-2 h-2 rounded-full bg-pink-500 animate-bounce [animation-delay:120ms]"></span>
+              <span class="w-2 h-2 rounded-full bg-pink-500 animate-bounce [animation-delay:240ms]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composer + Stuck Button -->
+        <div class="p-lg border-t border-light-outline bg-light-surface flex flex-col gap-md">
+          <button type="button" id="stuckHintBtn" data-component-id="button-hint" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded-md bg-light-surface border border-pink-500 text-on-pink-100 font-label hover:bg-pink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 transition-colors duration-state-change">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-pink-500" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">I&#39;m stuck, give me a hint</span>
+          </button>
+
+          <form id="chatForm" class="flex items-center gap-sm">
+            <input id="chatInput" type="text" placeholder="Type your answer..." aria-label="Reply to tutor" class="flex-1 rounded-md border border-light-outline bg-light-surface-variant px-lg py-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+            <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary hover:-translate-y-0.5 transition-all duration-state-change">
+              <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (25% -> 3/12 cols, collapsible): Agent Steps, Concept, Hints Used -->
+      <aside id="panelSteps" class="hidden lg:flex lg:col-span-3 flex-col gap-lg">
+        <!-- Agent Steps Timeline -->
+        <section aria-labelledby="agent-steps-title" class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 id="agent-steps-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Agent Steps</h2>
+            <span class="font-label text-label-sm text-light-primary">Live</span>
+          </div>
+
+          <ol class="flex flex-col gap-md">
+            <li class="flex items-start gap-md">
+              <span class="w-6 h-6 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0 mt-xs">
+                <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface">Diagnosing bug</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Detected IndexError on line 5</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-md">
+              <span class="w-6 h-6 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center shrink-0 mt-xs">
+                <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface">Choosing hint level</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Selected Step 2: Concept</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-md">
+              <span class="w-6 h-6 rounded-full bg-light-primary-container text-light-primary inline-flex items-center justify-center shrink-0 mt-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary animate-pulse"></span>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface">Generating question</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Waiting for your reply</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-md opacity-70">
+              <span class="w-6 h-6 rounded-full bg-light-surface-variant border border-light-outline inline-flex items-center justify-center shrink-0 mt-xs">
+                <span class="w-2 h-2 rounded-full bg-light-on-surface-variant"></span>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-light-on-surface">Checking guardrail</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Ensures no code spoilers</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Concept Card -->
+        <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="w-8 h-8 rounded-md bg-light-primary-container text-light-primary inline-flex items-center justify-center">
+              <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+            </span>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Concept: List Indexing</h3>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Python lists are zero-indexed. A list of length <code class="font-code text-code-sm">N</code> has valid indices from <code class="font-code text-code-sm">0</code> through <code class="font-code text-code-sm">N - 1</code>.
+          </p>
+        </article>
+
+        <!-- Hints Used Counter -->
+        <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface">Hints used</span>
+            <span id="hintsCounter" class="font-headline text-headline-sm text-light-primary tabular-nums">1 / 4</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-variant overflow-hidden">
+            <div id="hintsBar" class="h-full w-1/4 rounded-full bg-gradient-to-r from-light-primary to-pink-500"></div>
+          </div>
+          <p class="font-label text-label-sm text-light-on-surface-variant">Using fewer hints boosts your independence score.</p>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile tab switcher
+      const mobileTabs = document.querySelectorAll('.mobile-tab');
+      const panelCode = document.getElementById('panelCode');
+      const panelTutor = document.getElementById('panelTutor');
+      const panelSteps = document.getElementById('panelSteps');
+
+      mobileTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          mobileTabs.forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'mobile-tab px-md py-sm rounded-sm text-light-on-surface-variant font-label text-label-sm';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'mobile-tab px-md py-sm rounded-sm bg-light-surface text-light-primary font-label text-label-sm shadow-sm';
+
+          const target = tab.dataset.tab;
+          panelCode.classList.toggle('hidden', target !== 'code');
+          panelTutor.classList.toggle('hidden', target !== 'tutor');
+          panelTutor.classList.toggle('flex', target === 'tutor');
+          panelSteps.classList.toggle('hidden', target !== 'steps');
+          panelSteps.classList.toggle('flex', target === 'steps');
+        });
+      });
+
+      // Collapsible right panel on desktop
+      const toggleRightBtn = document.getElementById('toggleRightPanelBtn');
+      let rightCollapsed = false;
+      toggleRightBtn.addEventListener('click', () => {
+        rightCollapsed = !rightCollapsed;
+        panelSteps.classList.toggle('lg:hidden', rightCollapsed);
+        panelCode.classList.toggle('lg:col-span-6', rightCollapsed);
+        panelCode.classList.toggle('lg:col-span-5', !rightCollapsed);
+        panelTutor.classList.toggle('lg:col-span-6', rightCollapsed);
+        panelTutor.classList.toggle('lg:col-span-4', !rightCollapsed);
+      });
+
+      // State switcher (Active, Loading, Error, Success)
+      const statePills = document.querySelectorAll('.state-pill');
+      const typingBubble = document.getElementById('typingBubble');
+      const errorBanner = document.getElementById('errorBanner');
+      const successBanner = document.getElementById('successBanner');
+
+      function setState(state) {
+        statePills.forEach(p => {
+          const active = p.dataset.state === state;
+          p.className = active
+            ? 'state-pill px-md py-xs rounded-full bg-light-surface text-light-primary font-label text-label-sm shadow-sm'
+            : 'state-pill px-md py-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm';
+        });
+        typingBubble.classList.toggle('hidden', state !== 'loading');
+        typingBubble.classList.toggle('flex', state === 'loading');
+        errorBanner.classList.toggle('hidden', state !== 'error');
+        successBanner.classList.toggle('hidden', state !== 'success');
+      }
+
+      statePills.forEach(p => p.addEventListener('click', () => setState(p.dataset.state)));
+      document.getElementById('retryBtn').addEventListener('click', () => setState('active'));
+
+      // Chat send interaction
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const chatMessages = document.getElementById('chatMessages');
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        if (!text) return;
+        const msg = document.createElement('div');
+        msg.className = 'flex items-start justify-end gap-sm self-end max-w-[85%]';
+        msg.innerHTML = `<div class="bg-light-primary-container text-light-on-primary-container rounded-lg rounded-tr-sm px-lg py-md font-body text-body-md"></div>`;
+        msg.querySelector('div').textContent = text;
+        chatMessages.insertBefore(msg, typingBubble);
+        chatInput.value = '';
+        setState('loading');
+        setTimeout(() => setState('active'), 1100);
+      });
+    })();
+  </script>
+
+
+</body></html>

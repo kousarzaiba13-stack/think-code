@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-500: #8B5CF6;
+  --color-primary-100: #EDE9FE;
+  --color-on-primary-100: #4C1D95;
+  --color-pink-500: #EC4899;
+  --color-pink-600: #DB2777;
+  --color-pink-400: #F472B6;
+  --color-pink-100: #FCE7F3;
+  --color-on-pink-100: #831843;
+
+  --color-editor-bg: #1E1B3A;
+  --color-editor-text: #F3F0FF;
+  --color-editor-muted: #9E98C4;
+
+  --color-success: #10B981;
+  --color-success-container: #D1FAE5;
+  --color-on-success-container: #065F46;
+  --color-warning: #F59E0B;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #92400E;
+  --color-error: #F43F5E;
+  --color-error-container: #FFE4E6;
+  --color-on-error-container: #9F1239;
+
+  --color-light-primary: #7C3AED;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EDE9FE;
+  --color-light-on-primary-container: #4C1D95;
+  --color-light-background: #FAF7FF;
+  --color-light-on-background: #1E1B3A;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #1E1B3A;
+  --color-light-surface-variant: #F5F3FF;
+  --color-light-on-surface-variant: #6B6788;
+  --color-light-outline: #E9E3F8;
+
+  --color-dark-primary: #8B5CF6;
+  --color-dark-on-primary: #100E1A;
+  --color-dark-primary-container: #2E2A4A;
+  --color-dark-on-primary-container: #EDE9FE;
+  --color-dark-background: #13111F;
+  --color-dark-on-background: #F3F0FF;
+  --color-dark-surface: #1C1830;
+  --color-dark-on-surface: #F3F0FF;
+  --color-dark-surface-variant: #252040;
+  --color-dark-on-surface-variant: #A8A2C8;
+  --color-dark-outline: #2E2A4A;
+
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-code: "JetBrains Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+@layer base {
+  body {
+    background-color: #FAF7FF;
+    color: #1E1B3A;
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #EDE9FE;
+    color: #4C1D95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

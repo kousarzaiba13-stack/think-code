@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThinkCode — Sessions History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5a33adc1bde423c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-500': '#8B5CF6',
+        'primary-100': '#EDE9FE',
+        'on-primary-100': '#4C1D95',
+        'pink-500': '#EC4899',
+        'pink-600': '#DB2777',
+        'pink-400': '#F472B6',
+        'pink-100': '#FCE7F3',
+        'on-pink-100': '#831843',
+        'editor-bg': '#1E1B3A',
+        'editor-text': '#F3F0FF',
+        'editor-muted': '#9E98C4',
+        'success': '#10B981',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#F43F5E',
+        'error-container': '#FFE4E6',
+        'on-error-container': '#9F1239',
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE9FE',
+        'light-on-primary-container': '#4C1D95',
+        'light-background': '#FAF7FF',
+        'light-on-background': '#1E1B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1E1B3A',
+        'light-surface-variant': '#F5F3FF',
+        'light-on-surface-variant': '#6B6788',
+        'light-outline': '#E9E3F8',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#100E1A',
+        'dark-primary-container': '#2E2A4A',
+        'dark-on-primary-container': '#EDE9FE',
+        'dark-background': '#13111F',
+        'dark-on-background': '#F3F0FF',
+        'dark-surface': '#1C1830',
+        'dark-on-surface': '#F3F0FF',
+        'dark-surface-variant': '#252040',
+        'dark-on-surface-variant': '#A8A2C8',
+        'dark-outline': '#2E2A4A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'code-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Glassmorphic Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface/75 backdrop-blur-md border-b border-light-outline">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-2xl">
+          <a href="../home/Home.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-gradient-to-br from-light-primary to-pink-500 text-light-on-primary inline-flex items-center justify-center shadow-[0_4px_14px_rgba(124,58,237,0.25)]">
+              <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">ThinkCode</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xs">
+            <a href="../home/Home.html" class="px-lg py-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change">Home</a>
+            <a href="../sessions-history/SessionsHistory.html" aria-current="page" class="px-lg py-sm rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Sessions</a>
+            <a href="../learning-profile/LearningProfile.html" class="px-lg py-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change">Profile</a>
+          </nav>
+        </div>
+
+        <a href="../learning-profile/LearningProfile.html" aria-label="Maya Kim learning profile" class="w-9 h-9 rounded-full bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label text-label-sm inline-flex items-center justify-center">
+          MK
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-lg md:px-2xl py-2xl flex flex-col gap-xl">
+      <!-- Page Header -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Your Debugging Sessions</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant">Revisit past bugs, review your Socratic hints, or pick up where you left off.</p>
+        </div>
+        <a href="../home/Home.html" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label w-fit hover:-translate-y-0.5 transition-all duration-state-change">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span>New Session</span>
+        </a>
+      </section>
+
+      <!-- Filter Bar -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-xs" role="group" aria-label="Filter sessions by status">
+          <button type="button" data-filter="all" class="filter-chip px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All (5)</button>
+          <button type="button" data-filter="solved" class="filter-chip px-lg py-sm rounded-full bg-light-surface border border-light-outline text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Solved (4)</button>
+          <button type="button" data-filter="in-progress" class="filter-chip px-lg py-sm rounded-full bg-light-surface border border-light-outline text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">In progress (1)</button>
+          <button type="button" data-filter="empty" class="filter-chip px-lg py-sm rounded-full bg-light-surface border border-light-outline text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Empty state</button>
+        </div>
+
+        <div class="relative w-full sm:w-72">
+          <span aria-hidden="true" class="absolute left-md top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </span>
+          <input id="sessionSearch" type="search" placeholder="Search concept or file..." aria-label="Search sessions" class="w-full rounded-md border border-light-outline bg-light-surface pl-2xl pr-lg py-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+        </div>
+      </section>
+
+      <!-- Sessions Table / Card List -->
+      <section id="sessionsTableCard" class="bg-light-surface border border-light-outline rounded-lg shadow-[0_4px_24px_rgba(124,58,237,0.08)] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline bg-light-surface-variant/60 font-label text-label-sm text-light-on-surface-variant">
+                <th class="py-md px-xl">Session</th>
+                <th class="py-md px-lg">Concept</th>
+                <th class="py-md px-lg">Date</th>
+                <th class="py-md px-lg">Attempts</th>
+                <th class="py-md px-lg">Status</th>
+                <th class="py-md px-xl text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsBody" class="divide-y divide-light-outline">
+              <tr data-status="in-progress" class="session-row hover:bg-light-surface-variant/40 transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <p class="font-title text-title-md text-light-on-surface">Find Maximum Value</p>
+                  <p class="font-code text-code-sm text-light-on-surface-variant">find_max.py · IndexError</p>
+                </td>
+                <td class="py-lg px-lg">
+                  <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">List Indexing</span>
+                </td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 5, 2026</td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface tabular-nums">3</td>
+                <td class="py-lg px-lg">
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>In progress</span>
+                  </span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <a href="../debugging-session/DebuggingSession.html" class="inline-flex items-center gap-xs px-lg py-sm rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label text-label-sm">Open</a>
+                </td>
+              </tr>
+
+              <tr data-status="solved" class="session-row hover:bg-light-surface-variant/40 transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <p class="font-title text-title-md text-light-on-surface">Count Even Numbers</p>
+                  <p class="font-code text-code-sm text-light-on-surface-variant">evens.py · SyntaxError</p>
+                </td>
+                <td class="py-lg px-lg">
+                  <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Conditionals</span>
+                </td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 3, 2026</td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface tabular-nums">2</td>
+                <td class="py-lg px-lg">
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Solved</span>
+                  </span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <a href="../session-summary/SessionSummary.html" class="inline-flex items-center gap-xs px-lg py-sm rounded-md bg-light-surface border border-light-outline text-light-primary hover:bg-light-primary-container font-label text-label-sm">Open</a>
+                </td>
+              </tr>
+
+              <tr data-status="solved" class="session-row hover:bg-light-surface-variant/40 transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <p class="font-title text-title-md text-light-on-surface">Word Frequency Counter</p>
+                  <p class="font-code text-code-sm text-light-on-surface-variant">word_freq.py · KeyError</p>
+                </td>
+                <td class="py-lg px-lg">
+                  <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Dictionaries</span>
+                </td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface-variant tabular-nums">Dec 1, 2026</td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface tabular-nums">4</td>
+                <td class="py-lg px-lg">
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Solved</span>
+                  </span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <a href="../session-summary/SessionSummary.html" class="inline-flex items-center gap-xs px-lg py-sm rounded-md bg-light-surface border border-light-outline text-light-primary hover:bg-light-primary-container font-label text-label-sm">Open</a>
+                </td>
+              </tr>
+
+              <tr data-status="solved" class="session-row hover:bg-light-surface-variant/40 transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <p class="font-title text-title-md text-light-on-surface">Reverse String Slice</p>
+                  <p class="font-code text-code-sm text-light-on-surface-variant">reverse.py · Logic Bug</p>
+                </td>
+                <td class="py-lg px-lg">
+                  <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">For Loops</span>
+                </td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface-variant tabular-nums">Nov 28, 2026</td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface tabular-nums">2</td>
+                <td class="py-lg px-lg">
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Solved</span>
+                  </span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <a href="../session-summary/SessionSummary.html" class="inline-flex items-center gap-xs px-lg py-sm rounded-md bg-light-surface border border-light-outline text-light-primary hover:bg-light-primary-container font-label text-label-sm">Open</a>
+                </td>
+              </tr>
+
+              <tr data-status="solved" class="session-row hover:bg-light-surface-variant/40 transition-colors duration-state-change">
+                <td class="py-lg px-xl">
+                  <p class="font-title text-title-md text-light-on-surface">Average Score Calculator</p>
+                  <p class="font-code text-code-sm text-light-on-surface-variant">scores.py · ZeroDivisionError</p>
+                </td>
+                <td class="py-lg px-lg">
+                  <span class="px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Edge Cases</span>
+                </td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface-variant tabular-nums">Nov 25, 2026</td>
+                <td class="py-lg px-lg font-body text-body-md text-light-on-surface tabular-nums">1</td>
+                <td class="py-lg px-lg">
+                  <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Solved</span>
+                  </span>
+                </td>
+                <td class="py-lg px-xl text-right">
+                  <a href="../session-summary/SessionSummary.html" class="inline-flex items-center gap-xs px-lg py-sm rounded-md bg-light-surface border border-light-outline text-light-primary hover:bg-light-primary-container font-label text-label-sm">Open</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Empty State (shown when no matches or Empty state chip selected) -->
+      <section id="emptySessionsState" class="hidden bg-light-surface border border-light-outline rounded-lg p-3xl text-center flex-col items-center gap-lg shadow-[0_4px_24px_rgba(124,58,237,0.08)]">
+        <div class="w-16 h-16 rounded-full bg-light-primary-container text-light-primary inline-flex items-center justify-center">
+          <i data-lucide="folder-search" class="w-8 h-8" aria-hidden="true"></i>
+        </div>
+        <div class="max-w-md flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">No matching sessions yet</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Paste a buggy Python snippet on the Home page to start your next Socratic debugging session.</p>
+        </div>
+        <a href="../home/Home.html" class="inline-flex items-center gap-sm px-xl py-md rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label">
+          <span>Start a Session</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const rows = document.querySelectorAll('.session-row');
+      const tableCard = document.getElementById('sessionsTableCard');
+      const emptyState = document.getElementById('emptySessionsState');
+      const searchInput = document.getElementById('sessionSearch');
+      let currentFilter = 'all';
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        if (currentFilter === 'empty') {
+          tableCard.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          return;
+        }
+
+        rows.forEach(row => {
+          const matchesStatus = currentFilter === 'all' || row.dataset.status === currentFilter;
+          const matchesQuery = !q || row.textContent.toLowerCase().includes(q);
+          const show = matchesStatus && matchesQuery;
+          row.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+
+        tableCard.classList.toggle('hidden', visibleCount === 0);
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+        emptyState.classList.toggle('flex', visibleCount === 0);
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          currentFilter = chip.dataset.filter;
+          chips.forEach(c => {
+            const active = c === chip;
+            c.className = active
+              ? 'filter-chip px-lg py-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'filter-chip px-lg py-sm rounded-full bg-light-surface border border-light-outline text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm';
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

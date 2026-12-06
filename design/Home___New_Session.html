@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThinkCode — Don&#39;t just fix the bug. Understand it.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5a33adc1bde423c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-500': '#8B5CF6',
+        'primary-100': '#EDE9FE',
+        'on-primary-100': '#4C1D95',
+        'pink-500': '#EC4899',
+        'pink-600': '#DB2777',
+        'pink-400': '#F472B6',
+        'pink-100': '#FCE7F3',
+        'on-pink-100': '#831843',
+        'editor-bg': '#1E1B3A',
+        'editor-text': '#F3F0FF',
+        'editor-muted': '#9E98C4',
+        'success': '#10B981',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#F59E0B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#F43F5E',
+        'error-container': '#FFE4E6',
+        'on-error-container': '#9F1239',
+        'light-primary': '#7C3AED',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE9FE',
+        'light-on-primary-container': '#4C1D95',
+        'light-background': '#FAF7FF',
+        'light-on-background': '#1E1B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1E1B3A',
+        'light-surface-variant': '#F5F3FF',
+        'light-on-surface-variant': '#6B6788',
+        'light-outline': '#E9E3F8',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#100E1A',
+        'dark-primary-container': '#2E2A4A',
+        'dark-on-primary-container': '#EDE9FE',
+        'dark-background': '#13111F',
+        'dark-on-background': '#F3F0FF',
+        'dark-surface': '#1C1830',
+        'dark-on-surface': '#F3F0FF',
+        'dark-surface-variant': '#252040',
+        'dark-on-surface-variant': '#A8A2C8',
+        'dark-outline': '#2E2A4A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'code-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-screen flex flex-col relative overflow-x-hidden bg-gradient-to-br from-light-surface-variant via-light-background to-pink-100/40">
+    <!-- Soft ambient background blobs -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-light-primary-container/60 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-40 -right-24 w-80 h-80 rounded-full bg-pink-100/70 blur-3xl"></div>
+
+    <!-- Glassmorphic Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface/75 backdrop-blur-md border-b border-light-outline">
+      <div class="max-w-7xl mx-auto px-lg md:px-2xl h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-2xl">
+          <a href="../home/Home.html" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-gradient-to-br from-light-primary to-pink-500 text-light-on-primary inline-flex items-center justify-center shadow-[0_4px_14px_rgba(124,58,237,0.25)]">
+              <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">ThinkCode</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-xs">
+            <a href="../home/Home.html" aria-current="page" class="px-lg py-sm rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">Home</a>
+            <a href="../sessions-history/SessionsHistory.html" class="px-lg py-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Sessions</a>
+            <a href="../learning-profile/LearningProfile.html" class="px-lg py-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Profile</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <span class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm border border-light-outline" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon">
+            <i data-lucide="shield-check" class="w-4 h-4 text-light-primary" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm">Strict Tutor Mode</span>
+          </span>
+          <a href="../learning-profile/LearningProfile.html" aria-label="Maya Kim learning profile" class="w-9 h-9 rounded-full bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label text-label-sm inline-flex items-center justify-center shadow-sm">
+            MK
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-lg md:px-2xl py-2xl md:py-3xl flex flex-col gap-3xl">
+      <!-- Hero -->
+      <section class="text-center max-w-2xl mx-auto flex flex-col items-center gap-md">
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface border border-light-outline text-light-primary font-label text-label-sm shadow-sm">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-pink-500" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm">Socratic Debugging Tutor</span>
+        </span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+          Don&#39;t just fix the bug. Understand it.
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          ThinkCode guides you with questions, not answers. Paste your buggy code below and learn to spot the root cause yourself.
+        </p>
+      </section>
+
+      <!-- New Session Card -->
+      <section aria-labelledby="new-session-heading" class="bg-light-surface border border-light-outline rounded-lg p-xl md:p-2xl shadow-[0_4px_24px_rgba(124,58,237,0.08)] flex flex-col gap-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <h2 id="new-session-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Start a New Debugging Session</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Take your time — paste any snippet you&#39;re stuck on.</p>
+          </div>
+          <button type="button" id="loadSampleBtn" class="inline-flex items-center gap-xs px-md py-sm rounded-md bg-light-surface-variant text-light-primary hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change w-fit">
+            <i data-lucide="wand-2" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm">Load sample bug</span>
+          </button>
+        </div>
+
+        <form id="newSessionForm" class="flex flex-col gap-lg" novalidate>
+          <!-- Language & Level row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Language</span>
+              <select id="languageSelect" class="w-full rounded-md border border-light-outline bg-light-surface px-lg py-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+                <option value="python" selected>Python 3.12</option>
+                <option value="python-310">Python 3.10</option>
+              </select>
+            </label>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Experience Level</span>
+              <div role="radiogroup" aria-label="Experience level" class="grid grid-cols-2 p-xs rounded-md bg-light-surface-variant border border-light-outline">
+                <button type="button" data-level="beginner" aria-checked="true" role="radio" class="level-btn px-md py-sm rounded-sm bg-light-surface text-light-primary font-label text-label-lg shadow-sm transition-all duration-state-change">Beginner</button>
+                <button type="button" data-level="intermediate" aria-checked="false" role="radio" class="level-btn px-md py-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-all duration-state-change">Intermediate</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Problem description -->
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">What should this code do?</span>
+            <textarea id="problemDesc" rows="2" placeholder="e.g., Return the largest number in a list of positive integers." class="w-full rounded-md border border-light-outline bg-light-surface px-lg py-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">Find and return the largest number in a list of integers.</textarea>
+          </label>
+
+          <!-- Dark Indigo Code Editor -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <label for="codeInput" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Your Code</label>
+              <span class="font-code text-code-sm text-light-on-surface-variant" data-design-text-token="code-sm">main.py</span>
+            </div>
+            <div class="bg-editor-bg rounded-lg overflow-hidden border border-dark-outline shadow-inner">
+              <div class="px-lg py-sm border-b border-dark-outline flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                  <span class="font-code text-code-sm text-editor-muted ml-sm">buggy_snippet.py</span>
+                </div>
+                <span class="font-code text-code-sm text-editor-muted">UTF-8</span>
+              </div>
+              <div class="flex">
+                <div aria-hidden="true" class="py-lg pl-lg pr-md select-none text-right font-code text-code-md text-editor-muted border-r border-dark-outline/60 leading-[22px]">
+                  1<br>2<br>3<br>4<br>5<br>6
+                </div>
+                <textarea id="codeInput" rows="6" spellcheck="false" class="w-full bg-editor-bg text-editor-text font-code text-code-md p-lg border-0 focus:ring-0 focus:outline-none resize-none leading-[22px] selection:bg-light-primary/40">def find_max(nums):
+    best = nums[0]
+    for i in range(len(nums) + 1):
+        if nums[i] &gt; best:
+            best = nums[i]
+    return best</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error textbox -->
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Error Message / Traceback</span>
+            <input id="errorInput" type="text" value="IndexError: list index out of range on line 4" placeholder="Paste the error you see (optional)" class="w-full rounded-md border border-light-outline bg-light-surface px-lg py-md font-code text-code-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </label>
+
+          <!-- Validation message (hidden by default) -->
+          <div id="formError" role="alert" class="hidden items-center gap-sm px-lg py-md rounded-md bg-error-container text-on-error-container font-body text-body-md">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Please paste a few lines of Python code before starting your session.</span>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-md pt-sm">
+            <p class="font-label text-label-sm text-light-on-surface-variant flex items-center gap-xs">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-light-primary" aria-hidden="true"></i>
+              <span>Strict Tutor Mode: never spoils the answer</span>
+            </p>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm px-2xl py-md rounded-md bg-gradient-to-br from-light-primary to-pink-600 text-light-on-primary font-label shadow-[0_4px_20px_rgba(124,58,237,0.22)] hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(236,72,153,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-all duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Start Debugging</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- How it works 3-step row -->
+      <section aria-labelledby="how-it-works-heading" class="flex flex-col gap-lg">
+        <h2 id="how-it-works-heading" class="font-headline text-headline-sm text-light-on-surface text-center" data-design-text-token="headline-sm">How ThinkCode works</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+          <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.06)] flex flex-col gap-sm h-full">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary inline-flex items-center justify-center">
+              <i data-lucide="code-2" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Paste your code</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Drop in your buggy Python snippet and the error message you ran into.</p>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.06)] flex flex-col gap-sm h-full">
+            <div class="w-10 h-10 rounded-md bg-pink-100 text-on-pink-100 inline-flex items-center justify-center">
+              <i data-lucide="message-circle-question" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Think with hints</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Step up the 4-level Hint Ladder from gentle observation to micro-examples.</p>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline rounded-lg p-xl shadow-[0_4px_24px_rgba(124,58,237,0.06)] flex flex-col gap-sm h-full">
+            <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container inline-flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fix and learn</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Edit the code yourself, pass the tests, and track concepts you master.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const levelBtns = document.querySelectorAll('.level-btn');
+      levelBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          levelBtns.forEach(b => {
+            b.setAttribute('aria-checked', 'false');
+            b.className = 'level-btn px-md py-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-all duration-state-change';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'level-btn px-md py-sm rounded-sm bg-light-surface text-light-primary font-label text-label-lg shadow-sm transition-all duration-state-change';
+        });
+      });
+
+      const loadSampleBtn = document.getElementById('loadSampleBtn');
+      const codeInput = document.getElementById('codeInput');
+      const errorInput = document.getElementById('errorInput');
+      const problemDesc = document.getElementById('problemDesc');
+
+      loadSampleBtn.addEventListener('click', () => {
+        problemDesc.value = 'Count how many even numbers are in a list.';
+        codeInput.value = 'def count_evens(nums):\n    total = 0\n    for n in nums:\n        if n % 2 = 0:\n            total += 1\n    return total';
+        errorInput.value = 'SyntaxError: invalid syntax on line 4';
+      });
+
+      const form = document.getElementById('newSessionForm');
+      const formError = document.getElementById('formError');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!codeInput.value.trim()) {
+          formError.classList.remove('hidden');
+          formError.classList.add('flex');
+          codeInput.focus();
+          return;
+        }
+        formError.classList.add('hidden');
+        formError.classList.remove('flex');
+        window.location.href = '../debugging-session/DebuggingSession.html';
+      });
+    })();
+  </script>
+
+
+</body></html>

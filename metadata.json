@@ -1,0 +1,6 @@
+{
+  "name": "ThinkCode",
+  "description": "Socratic Python debugging tutor that guides you with progressive hints instead of spoiling the answer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
